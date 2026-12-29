@@ -1,0 +1,14 @@
+---
+import Base from './Base.astro';
+const { title, summary, type, github, pypi } = Astro.props.frontmatter;
+---
+<Base title={`${title} | James`} description={summary}>
+  <h1>{title}</h1>
+  <p>{summary}</p>
+  <p class="links muted">
+    <span>{type}</span>
+    {github ? <a href={github}>View code</a> : <span>Code is proprietary</span>}
+    {pypi && <a href={pypi}>PyPI</a>}
+  </p>
+  <slot />
+</Base>

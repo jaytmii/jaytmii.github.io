@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+// Every Markdown file in projects/ is listed automatically, sorted by "order".
+const projects = Object.values(import.meta.glob('./projects/*.md', { eager: true }))
+  .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+---
+<Base title="James | Python tools for Adobe data platforms" description="Portfolio of Python tools for Adobe Analytics, Customer Journey Analytics and Experience Platform.">
+  <h1>I build Python tools for Adobe's data platforms.</h1>
+  <p>Libraries that turn manual work in Adobe Analytics, Customer Journey Analytics and Experience Platform into reusable code.</p>
+  <h2 id="projects">Projects</h2>
+  <ul class="projects">
+    {projects.map((p) => (
+      <li>
+        <h3><a href={`${p.url}/`}>{p.frontmatter.title}</a></h3>
+        <p>{p.frontmatter.summary}</p>
+      </li>
+    ))}
+  </ul>
+  <h2 id="contact">Contact</h2>
+  <!-- Add your LinkedIn or email link here before posting the site. -->
+  <p class="links"><a href="https://github.com/jaytmii">GitHub</a></p>
+</Base>
