@@ -44,3 +44,49 @@ const { title, summary, type, github, pypi } = Astro.props.frontmatter;
     await mermaid.run();
   }
 </script>
+
+<script>
+  // Makes every image on a project page open larger in a pop-up.
+  const images = document.querySelectorAll<HTMLImageElement>('main img');
+  if (images.length) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'zoom';
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = 'Close';
+    const frame = document.createElement('div');
+    const large = document.createElement('img');
+    frame.append(large);
+    dialog.append(close, frame);
+    document.body.append(dialog);
+    // Clicking anywhere closes it. Esc works too.
+    dialog.addEventListener('click', () => dialog.close());
+
+    for (const img of images) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'zoomable';
+      button.setAttribute('aria-label', `Enlarge image: ${img.alt}`);
+      (img.closest('a') ?? img).replaceWith(button);
+      button.append(img);
+      button.addEventListener('click', () => {
+        large.src = img.src;
+        large.alt = img.alt;
+        dialog.showModal();
+        frame.scrollTo(0, 0);
+      });
+    }
+  }
+</script>
+
+<style is:global>
+  .zoomable { display: block; width: fit-content; max-width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+  .zoom { width: 96vw; max-width: none; height: 94vh; max-height: none; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); overflow: hidden; }
+  .zoom[open] { display: flex; flex-direction: column; }
+  .zoom::backdrop { background: rgb(6 12 16 / .85); }
+  .zoom > button { align-self: flex-end; margin: .5rem; padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 4px; background: var(--raised); color: var(--fg); font: inherit; cursor: pointer; }
+  .zoom > div { flex: 1; min-height: 0; overflow: auto; cursor: zoom-out; }
+  .zoom img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  /* On phones, keep the image wide enough to read and let it scroll sideways. */
+  @media (max-width: 48rem) { .zoom img { width: 60rem; max-width: none; } }
+</style>

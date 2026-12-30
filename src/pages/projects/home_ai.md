@@ -45,8 +45,6 @@ Each agent uses one of three models:
 
 ## Screenshots
 
-## Screenshots
-
 ![home_ai sign-in page](/images/home_ai_login.png)
 
 *The sign-in page.*
@@ -57,11 +55,11 @@ Each agent uses one of three models:
 
 [![home_ai answering a question about today's weather](/images/home_ai_prompted.png)](/images/home_ai_prompted.png)
 
-*Asking for today's weather. Select the image to enlarge it.*
+*Asking for today's weather.*
 
 [![home_ai recommending three sandwich shops](/images/home_ai_restaurant_prompt.png)](/images/home_ai_restaurant_prompt.png)
 
-*The router sends a restaurant question to the food agent. Select the image to enlarge it.*
+*The router sends a restaurant question to the food agent.*
 
 ## Data model
 
