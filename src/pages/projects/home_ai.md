@@ -45,21 +45,23 @@ Each agent uses one of three models:
 
 ## Screenshots
 
-![home_ai login](/images/home_ai_login.png)
+## Screenshots
 
-*The login page.*
+![home_ai sign-in page](/images/home_ai_login.png)
 
-![home_ai landing](/images/home_ai_landing.png)
+*The sign-in page.*
 
-*The landing page with chat history.*
+![home_ai start page with recent chats and ten specialist agents](/images/home_ai_landing.png)
 
-![checking the weather before I ask about lunch](/images/home_ai_prompted.png)
+*The start page, with chat history and the ten specialist agents.*
 
-*The router sends a restaurant question to the food agent.*
+[![home_ai answering a question about today's weather](/images/home_ai_prompted.png)](/images/home_ai_prompted.png)
 
-![home_ai chat window answering a restaurant question](/images/home_ai_restaurant_prompt.png)
+*Asking for today's weather. Select the image to enlarge it.*
 
-*The router sends a restaurant question to the food agent.*
+[![home_ai recommending three sandwich shops](/images/home_ai_restaurant_prompt.png)](/images/home_ai_restaurant_prompt.png)
+
+*The router sends a restaurant question to the food agent. Select the image to enlarge it.*
 
 ## Data model
 
