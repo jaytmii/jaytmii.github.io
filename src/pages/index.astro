@@ -1,22 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-// Every Markdown file in projects/ is listed automatically, sorted by "order".
-const projects = Object.values(import.meta.glob('./projects/*.md', { eager: true }))
-  .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
+const headline = 'Building tooling at the confluence of Data Engineering, Analytics Engineering, and AI.';
 ---
-<Base title="James | Python tools for Adobe data platforms" description="Portfolio of Python tools for Adobe Analytics, Customer Journey Analytics and Experience Platform.">
-  <h1>I build Python tools for Adobe's data platforms.</h1>
-  <p>Libraries that turn manual work in Adobe Analytics, Customer Journey Analytics and Experience Platform into reusable code.</p>
-  <h2 id="projects">Projects</h2>
-  <ul class="projects">
-    {projects.map((p) => (
-      <li>
-        <h3><a href={`${p.url}/`}>{p.frontmatter.title}</a></h3>
-        <p>{p.frontmatter.summary}</p>
-      </li>
-    ))}
-  </ul>
-  <h2 id="contact">Contact</h2>
-  <!-- Add your LinkedIn or email link here before posting the site. -->
-  <p class="links"><a href="https://github.com/jaytmii">GitHub</a></p>
+<Base title="James | Data Engineering, Analytics Engineering, and AI" description={headline}>
+  <h1 class="headline">{headline}</h1>
+  <!-- Three streams that join into one. The headline already says this in words. -->
+  <svg class="streams wide" viewBox="0 0 1200 300" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-width="10">
+      <path stroke="var(--professional)" d="M0 60 H330 C560 60 600 140 800 140 H1200" />
+      <path stroke="var(--personal)" d="M0 150 H1200" />
+      <path stroke="var(--ai)" d="M0 240 H330 C560 240 600 160 800 160 H1200" />
+    </g>
+    <g fill="var(--fg)" font-size="21">
+      <text x="24" y="40">Data Engineering</text>
+      <text x="24" y="130">Analytics Engineering</text>
+      <text x="24" y="220">AI</text>
+    </g>
+  </svg>
+  <svg class="streams narrow" viewBox="0 0 330 300" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-width="7">
+      <path stroke="var(--professional)" d="M50 62 V100 C50 180 158 160 158 230 V300" />
+      <path stroke="var(--personal)" d="M165 62 V300" />
+      <path stroke="var(--ai)" d="M280 62 V100 C280 180 172 160 172 230 V300" />
+    </g>
+    <g fill="var(--fg)" font-size="14" text-anchor="middle">
+      <text x="50" y="22">Data<tspan x="50" dy="18">Engineering</tspan></text>
+      <text x="165" y="22">Analytics<tspan x="165" dy="18">Engineering</tspan></text>
+      <text x="280" y="40">AI</text>
+    </g>
+  </svg>
 </Base>
+<style>
+  /* Lines up with the left edge of the page, like the stream labels. */
+  .headline { width: min(100vw - 3rem, 66rem); margin: 2rem 0 3.5rem calc(50% - 50vw + 1.75rem); font-size: clamp(2.1rem, 5.4vw, 4.25rem); overflow-wrap: normal; }
+  .streams { display: block; width: 100vw; margin-left: calc(50% - 50vw); }
+  .narrow { display: none; }
+  @media (max-width: 40rem) {
+    .headline { margin-left: 0; }
+    .wide { display: none; }
+    .narrow { display: block; width: 100%; max-width: 24rem; margin: 0 auto; }
+  }
+</style>

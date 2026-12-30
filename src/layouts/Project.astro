@@ -19,8 +19,22 @@ const { title, summary, type, github, pypi } = Astro.props.frontmatter;
   const blocks = document.querySelectorAll('pre[data-language="mermaid"]');
   if (blocks.length) {
     const { default: mermaid } = await import('mermaid');
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        darkMode: true,
+        background: '#14212b',
+        primaryColor: '#1c2d39',
+        primaryTextColor: '#e9efed',
+        primaryBorderColor: '#74c7b6',
+        lineColor: '#a9b9bf',
+        textColor: '#e9efed',
+        edgeLabelBackground: '#14212b',
+        rowOdd: '#1c2d39',
+        rowEven: '#223543',
+      },
+    });
     for (const block of blocks) {
       const div = document.createElement('div');
       div.className = 'mermaid';

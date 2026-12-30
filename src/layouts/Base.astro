@@ -1,12 +1,36 @@
 ---
+import '@fontsource-variable/archivo/wdth.css';
 const { title, description } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site);
+
+// Shorter tab names for long project titles. Anything not listed uses its full title.
+const shortNames = {
+};
+
+// Every Markdown file in pages/projects/ becomes a tab.
+// "type" picks the group (Personal or Professional) and "order" sets the position.
+const trim = (path) => path.replace(/\/$/, '');
+const tabs = Object.values(import.meta.glob('../pages/projects/*.md', { eager: true }))
+  .filter((p) => p.frontmatter?.title)
+  .sort((a, b) => (a.frontmatter.order ?? 99) - (b.frontmatter.order ?? 99))
+  .map((p) => ({
+    href: `${p.url}/`,
+    title: p.frontmatter.title,
+    name: shortNames[p.frontmatter.title] ?? p.frontmatter.title,
+    personal: p.frontmatter.type?.startsWith('Personal'),
+    current: trim(p.url) === trim(Astro.url.pathname),
+  }));
+const groups = [
+  { label: 'Professional', id: 'professional', tabs: tabs.filter((t) => !t.personal) },
+  { label: 'Personal', id: 'personal', tabs: tabs.filter((t) => t.personal) },
+];
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#14212b" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
@@ -17,24 +41,87 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
   </head>
   <body>
-    <header><a href="/">James</a><nav><a href="/#projects">Projects</a><a href="/#contact">Contact</a></nav></header>
+    <header>
+      <a class="name" href="/">James</a>
+      <nav aria-label="Projects">
+        {groups.map((g) => (
+          <div class={`group ${g.id}`}>
+            <span class="label" id={`tabs-${g.id}`}>{g.label}</span>
+            <ul aria-labelledby={`tabs-${g.id}`}>
+              {g.tabs.map((t) => (
+                <li><a href={t.href} title={t.title} aria-current={t.current ? 'page' : undefined}>{t.name}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      <a class="contact" href="#contact">Contact</a>
+    </header>
     <main><slot /></main>
+    <footer id="contact">
+      <h2>Contact</h2>
+      <!-- Add your LinkedIn or email link here before posting the site. -->
+      <p class="links"><a href="https://github.com/jaytmii">GitHub</a></p>
+    </footer>
+    <script>
+      // On small screens the tabs scroll sideways, so bring the current one into view.
+      const current = document.querySelector<HTMLElement>('header [aria-current]');
+      const row = current?.closest('ul');
+      if (current && row) row.scrollLeft = current.offsetLeft - row.offsetLeft - 24;
+    </script>
   </body>
 </html>
 <style is:global>
-  :root { color-scheme: light dark; --bg:#fbfcfb; --fg:#1b2421; --muted:#56635e; --line:#d5ddd9; --accent:#17594a; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#121816; --fg:#e6ece9; --muted:#9fada7; --line:#2d3834; --accent:#7ccdb6; } }
+  :root {
+    color-scheme: dark;
+    --bg: #14212b; --raised: #1c2d39; --line: #34485a;
+    --fg: #e9efed; --muted: #a9b9bf;
+    --professional: #74c7b6; --personal: #e5b872; --ai: #a8b8f5;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:1.0625rem/1.65 system-ui, sans-serif; }
-  header, main { max-width:44rem; margin:auto; padding:1.5rem 1.25rem; }
-  header { display:flex; justify-content:space-between; }
-  header > a { font-weight:700; } nav { display:flex; gap:1.25rem; }
-  a { color:var(--accent); } header a { text-decoration:none; }
-  h1 { font-size:clamp(1.7rem, 7vw, 2.25rem); overflow-wrap:anywhere; line-height:1.15; text-wrap:balance; margin:1.5rem 0 1rem; }
-  h2 { font-size:1.35rem; margin:2.5rem 0 .5rem; }
-  .muted { color:var(--muted); }
-  .projects { list-style:none; padding:0; } .projects li { border-top:1px solid var(--line); padding:1.25rem 0; }
-  .projects h3 { margin:0; font-size:1.2rem; } .projects p { margin:.35rem 0; }
-  .links { display:flex; flex-wrap:wrap; gap:1.25rem; }
-  pre { padding:1rem; overflow-x:auto; border-radius:6px; font-size:.9rem; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; overflow-x: clip; background: var(--bg); color: var(--fg); font: 1.0625rem/1.65 'Archivo Variable', system-ui, sans-serif; }
+  a { color: var(--professional); text-underline-offset: .2em; }
+  :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 2px; }
+
+  header { display: flex; align-items: stretch; gap: 2rem; padding: 0 1.75rem; background: var(--raised); border-bottom: 1px solid var(--line); font-size: .95rem; }
+  header a { text-decoration: none; }
+  .name { align-self: center; color: var(--fg); font-weight: 700; font-size: 1.1rem; }
+  .contact { align-self: center; color: var(--muted); }
+  header nav { display: flex; flex: 1; gap: 2rem; min-width: 0; }
+  .group { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+  .group .label { color: var(--accent); font-weight: 600; font-size: .85rem; }
+  .group.professional { --accent: var(--professional); }
+  .group.personal { --accent: var(--personal); padding-left: 2rem; border-left: 1px solid var(--line); }
+  .group ul { display: flex; margin: 0; padding: 0; list-style: none; }
+  .group ul a { display: block; padding: 1.05rem .7rem .9rem; color: var(--muted); border-bottom: 3px solid transparent; white-space: nowrap; }
+  .group ul a:hover, .contact:hover { color: var(--fg); }
+  .group ul a[aria-current] { color: var(--fg); border-color: var(--accent); }
+
+  main, footer { width: 100%; max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.5rem; }
+  footer { padding-top: 0; }
+  footer h2 { padding-top: 2rem; border-top: 1px solid var(--line); }
+  h1 { margin: 1rem 0; font-size: clamp(1.9rem, 6vw, 2.75rem); font-weight: 650; font-stretch: 112%; line-height: 1.12; overflow-wrap: anywhere; text-wrap: balance; }
+  h2 { margin: 2.75rem 0 .5rem; font-size: 1.4rem; font-weight: 650; }
+  h3 { margin: 1.75rem 0 .25rem; font-size: 1.1rem; font-weight: 650; }
+  h1 + p { font-size: 1.2rem; line-height: 1.55; }
+  .muted { color: var(--muted); }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+  code { font-size: .9em; }
+  pre { padding: 1rem 1.25rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 4px; font-size: .9rem; background: var(--raised) !important; }
+  table { width: 100%; margin: 1.25rem 0; border-collapse: collapse; }
+  th, td { padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .mermaid { margin: 2rem 0; text-align: center; }
+
+  @media (max-width: 96rem) {
+    header { flex-wrap: wrap; justify-content: space-between; gap: 0; padding: .9rem 1.5rem 0; }
+    header nav { order: 3; flex: 0 0 100%; flex-direction: column; gap: 0; margin-top: .5rem; }
+    .group { gap: .75rem; }
+    .group .label { flex: 0 0 5.5rem; }
+    .group.personal { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .group ul { overflow-x: auto; scrollbar-width: none; margin-right: -1.5rem; padding-right: 1.5rem; }
+    .group ul a { padding: .7rem .7rem .55rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
