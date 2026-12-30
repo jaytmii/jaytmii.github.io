@@ -7,8 +7,26 @@ const { title, summary, type, github, pypi } = Astro.props.frontmatter;
   <p>{summary}</p>
   <p class="links muted">
     <span>{type}</span>
-    {github ? <a href={github}>View code</a> : <span>Code is proprietary</span>}
+    {github && <a href={github}>View code</a>}
+    {!github && type === 'Professional' && <span>Code is proprietary</span>}
     {pypi && <a href={pypi}>PyPI</a>}
   </p>
   <slot />
 </Base>
+
+<script>
+  // Turns ```mermaid code blocks in Markdown into diagrams.
+  const blocks = document.querySelectorAll('pre[data-language="mermaid"]');
+  if (blocks.length) {
+    const { default: mermaid } = await import('mermaid');
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
+    for (const block of blocks) {
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = block.textContent;
+      block.replaceWith(div);
+    }
+    await mermaid.run();
+  }
+</script>

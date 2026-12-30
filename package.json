@@ -9,6 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.5.5"
+    "astro": "^7.5.5",
+    "mermaid": "^13.0.0"
   }
 }

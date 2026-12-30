@@ -10,13 +10,10 @@ order: 2
 
 ## What it does
 
-- Pulls time series, multi-metric and breakdown reports from Customer Journey Analytics
+- Pulls time series, multi-metric and breakdown reports from Customer Journey Analytics, limited only by the rows available in your workspace
 - Runs SQL against Experience Platform's Data Distiller and returns pandas DataFrames
-- Handles server-to-server authentication and pagination
-
-## JSON Extractor
-
-A browser-based tool that reads an Analysis Workspace project and generates the API request bodies for its tables and charts.
+- Handles server-to-server authentication,  pagination, and retry functionality
+- Optional Plotly charts for each main reporting function
 
 ## Install
 
