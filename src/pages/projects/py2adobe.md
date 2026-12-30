@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Project.astro
-title: py2Adobe
+title: py2adobe
 summary: A shared Python foundation for Adobe's data platforms, used by 20–30 people and supporting 3–4 packages.
 type: Professional
 order: 1
@@ -12,11 +12,11 @@ Work across Adobe Analytics, Customer Journey Analytics and Experience Platform 
 
 ## Approach
 
-I started py2Adobe as a side project to put all three platforms behind one Python wrapper. After it was adopted at work, I expanded it into a set of base functions, so each new package can focus on its own use case.
+I started py2adobe as a side project to put all three platforms behind one Python wrapper. After it was adopted at work, I expanded it into a set of base functions, so each new package can focus on its own use case.
 
 ## What it Covers
 
-py2Adobe covers 25 modules across 3 tools and 4 areas
+py2adobe covers 25 modules across 3 tools and 4 areas
 
 ### Customer Journey Analytics (18 modules)
 

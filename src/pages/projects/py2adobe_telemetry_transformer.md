@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Project.astro
-title: py2AdobeTelemetryTransformer
+title: py2Adobe_telemetry_transformer
 summary: A schema management and data prep tool that maps company telemetry to Adobe's XDM format, used to migrate about 1,300 analytics variables.
 type: Professional
 order: 4
@@ -12,11 +12,11 @@ Moving from legacy Adobe Analytics to Customer Journey Analytics meant reassessi
 
 ## Approach
 
-I built on py2Adobe, adding functions that recursively walk any schema and generate the data prep mappings needed to standardize its telemetry. The package also includes a testing framework that confirms each variable produces the expected output.
+I built on py2adobe, adding functions that recursively walk any schema and generate the data prep mappings needed to standardize its telemetry. The package also includes a testing framework that confirms each variable produces the expected output.
 
 ## My role
 
-Creator and original developer. I built py2Adobe, then used it to solve this migration and provide infrastructure that could scale across multiple platforms.
+Creator and original developer. I built py2adobe, then used it to solve this migration and provide infrastructure that could scale across multiple platforms.
 
 ## Quality
 

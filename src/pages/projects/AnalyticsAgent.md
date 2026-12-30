@@ -3,13 +3,11 @@ layout: ../../layouts/Project.astro
 title: AnalyticsAgent
 summary: An AI agent that helps analysts and engineers find answers across telemetry specs, schemas and data pipelines
 type: Professional
-order: 1
+order: 2
 ---
 ## Problem
 
 No access to AI based tooling existed at the time of this POC for the specific areas needed, this aimed to provide analysts, software engineers, analytics engineers, and others data and tool use across platforms
-
-## Approach
 
 ## Approach
 

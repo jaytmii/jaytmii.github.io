@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Project.astro
-title: py2Alation
+title: py2alation
 summary: A Python SDK for Alation that automates updates and maintenance of analytics metadata.
 type: Professional
 order: 6

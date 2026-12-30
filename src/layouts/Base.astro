@@ -21,8 +21,8 @@ const tabs = Object.values(import.meta.glob('../pages/projects/*.md', { eager: t
     current: trim(p.url) === trim(Astro.url.pathname),
   }));
 const groups = [
-  { label: 'Professional', id: 'professional', tabs: tabs.filter((t) => !t.personal) },
-  { label: 'Personal', id: 'personal', tabs: tabs.filter((t) => t.personal) },
+  { label: 'Professional Projects', id: 'professional', tabs: tabs.filter((t) => !t.personal) },
+  { label: 'Personal Projects', id: 'personal', tabs: tabs.filter((t) => t.personal) },
 ];
 ---
 <!doctype html>

@@ -1,9 +1,9 @@
 ---
 layout: ../../layouts/Project.astro
-title: py2AdobeForecasting
+title: py2adobe_forecasting
 summary: A python package specifically used to forecast multiple adobe tools consumption of contract credits as well as expected row consumption
 type: Professional
-order: 1
+order: 3
 ---
 
 ## Problem
