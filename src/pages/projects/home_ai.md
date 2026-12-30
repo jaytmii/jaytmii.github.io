@@ -12,7 +12,7 @@ I wanted an AI assistant that keeps my conversations on my own hardware and has 
 
 ## Approach
 
-I built a custom Ubuntu server and used Docker and Ollama to run the best models that fit its hardware. Around them I wrote a harness that gives the models access to web search, financial market data, restaurant preferences and personal profiles. A PostgreSQL database on the same server stores past conversations, so the assistant can use them as context.
+I built a custom Ubuntu server and used Docker and Ollama to run the best models that fit its hardware. Starting with older models to test. Around them I wrote a harness that gives the models access to web search, financial market data, restaurant preferences and personal profiles. A PostgreSQL database on the same server stores past conversations, so the assistant can use them as context.
 
 **Hardware:** Intel Core i9-13900K, 32GB DDR5, NVIDIA RTX 3060 12GB
 
@@ -42,6 +42,24 @@ Each agent uses one of three models:
 | `qwen2.5:7b` | Writing | Succeeded in every story test |
 | `llama3.1:8b` | Finance, news, shopping, food, general | Reasoning, summarizing and comparing options |
 | `gemma3:12b` | Images | Vision |
+
+## Screenshots
+
+![home_ai login](/images/home_ai_login.png)
+
+*The login page.*
+
+![home_ai landing](/images/home_ai_landing.png)
+
+*The landing page with chat history.*
+
+![checking the weather before I ask about lunch](/images/home_ai_prompted.png)
+
+*The router sends a restaurant question to the food agent.*
+
+![home_ai chat window answering a restaurant question](/images/home_ai_restaurant_prompt.png)
+
+*The router sends a restaurant question to the food agent.*
 
 ## Data model
 
