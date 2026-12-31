@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/Project.astro
 title: py2adobe
-summary: A shared Python foundation for Adobe's data platforms, used by 20–30 people and supporting 3–4 packages.
+summary: A shared Python foundation for Adobe's data platforms, used by 10–20 people and supporting 3–4 packages.
 type: Professional
 order: 1
 ---
 
 ## Problem
 
-Work across Adobe Analytics, Customer Journey Analytics and Experience Platform was mostly repeated by hand, and some of it wasn't being done at all.
+Work across Adobe Analytics, Customer Journey Analytics and Experience Platform was mostly manual.
 
 ## Approach
 
@@ -56,4 +56,4 @@ Because other packages depend on it, a break here could spread. Unit and end-to-
 
 ## Outcome
 
-It now supports 3-4 packages and is used by 20–30 people. Manual tasks became reusable code, and some work became possible for the first time.
+It now supports 3-4 packages and is used by 10-20 people. Manual tasks became reusable code, and some work became possible for the first time.

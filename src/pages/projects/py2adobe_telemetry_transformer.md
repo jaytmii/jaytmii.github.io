@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/Project.astro
 title: py2Adobe_telemetry_transformer
-summary: A schema management and data prep tool that maps company telemetry to Adobe's XDM format, used to migrate about 1,300 analytics variables.
+summary: A schema management and data prep tool that maps company telemetry to Adobe's XDM format, used to migrate over a thousand analytics variables.
 type: Professional
 order: 4
 ---
 
 ## Problem
 
-Moving from legacy Adobe Analytics to Customer Journey Analytics meant reassessing every analytics asset and rethinking how they were built. About 1,300 variables had to be created.
+Moving from legacy Adobe Analytics to Customer Journey Analytics meant reassessing every analytics asset and rethinking how they were built. Over a thousand variables had to be created.
 
 ## Approach
 
@@ -28,4 +28,4 @@ Analysts depend on these measurements being correct, so every variable has unit 
 
 ## Outcome
 
-The move from client-side to server-side dispatch is complete, with about 1,300 variables migrated and tested. A team of engineers now maintains it.
+The move from client-side to server-side dispatch is complete, with greater than a thousand variables migrated and tested. A team of engineers now maintains it.

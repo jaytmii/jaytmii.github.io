@@ -16,7 +16,7 @@ I put Alation's APIs behind one Python SDK with simple create, read, update and 
 
 ## My role
 
-Creator and original developer. I designed and built the initial library, then expanded it to maintain metadata for variables in Adobe and Snowflake schemas.
+Creator and original developer. I designed and built the initial library, then expanded it to maintain metadata for variables in Adobe schemas.
 
 ## Quality
 
@@ -24,4 +24,4 @@ Unit and end-to-end tests cover the package. It maintains current variable metad
 
 ## Outcome
 
-The SDK automated the creation of about 1,000 legacy variable descriptions and made later AI integrations possible. It's still in use, but is now on the path to deprecation.
+The SDK automated the creation of several hundred legacy variable descriptions and made later AI integrations possible. It's still in use, but is now on the path to deprecation.

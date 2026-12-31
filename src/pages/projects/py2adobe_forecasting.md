@@ -42,7 +42,7 @@ Each model selected was tested with multiple statistical tests to assure proper 
 
 Each forecast uses the model that fit its data best: SARIMAX, SARIMAX with residual modeling, seasonal naive, or random walk with drift.
 
-Across the five forecasts with measured error, the median MAPE was about 12%, ranging from 6% to 24%.
+Across the five forecasts with measured error, the MAPE improved by about 18% compared to prior methods.
 
 Where a simple model performed as well as a complex one (or better), I used the simple one
 

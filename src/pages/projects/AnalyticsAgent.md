@@ -11,7 +11,7 @@ No access to AI based tooling existed at the time of this POC for the specific a
 
 ## Approach
 
-I built the agent in Python on top of my existing packages, using the company's internal generative AI gateway as the model layer.
+I built the agent in Python on top of my existing packages, using an internal AI gateway as the model layer.
 
 **Knowledge:** Telemetry specifications, standardized schemas and data pipeline documentation were embedded and stored in PostgreSQL for agentic RAG. Some data changes too often to keep re-embedding, so I built three custom MCP servers that let the agent query Adobe Experience Platform (AEP), Customer Journey Analytics (CJA) and Alation directly.
 
