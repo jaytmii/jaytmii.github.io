@@ -12,7 +12,7 @@ There was no unified forecasting tool across the Adobe suite of tools nor a meth
 
 ## Approach
 
-The approach here was to programmatically link sniffed and official API endpoints to provide a tested data pipe straight to a proofed set of statistically valid forecasting models
+I connected Adobe API endpoints into a tested data pipeline that feeds a set of statistically validated forecasting models.
 
 ## My role
 
@@ -22,7 +22,7 @@ Creator and sole developer. I was asked to forecast Adobe contract usage and ide
 
 Each model selected was tested with multiple statistical tests to assure proper model fit and statistical rigour. After Exploratory Data Analysis and transformations were completed validation of best model pick was completed. The following tests, statistical techniques, and tools were used.
 
-# Tools and Techniques Used:
+## Tools and Techniques Used:
 * Logarithmic Transformation
 * Exogenous Variables
 * Holiday Uplift Modeling
@@ -32,7 +32,7 @@ Each model selected was tested with multiple statistical tests to assure proper 
 * Bootstrapping
 * Forecast Band Scaling
 
-# Model Validation Checks:
+## Model Validation Checks:
 * Stationarity
 * Collinearity
 * Ljung-Box
@@ -45,6 +45,7 @@ Each forecast uses the model that fit its data best: SARIMAX, SARIMAX with resid
 Across the five forecasts with measured error, the median MAPE was about 12%, ranging from 6% to 24%.
 
 Where a simple model performed as well as a complex one (or better), I used the simple one
+
 ## Outcome
 
 This package is still used to provide peak day estimates as well as expected contract numbers on demand.

@@ -24,7 +24,7 @@ Analysts depend on these measurements being correct, so every variable has unit 
 
 - The input properties exist in the schema
 - The XDM logic is within the character limit
-- The mapping output is correct
+- The mapping output is the expected output based off the expected input
 
 ## Outcome
 

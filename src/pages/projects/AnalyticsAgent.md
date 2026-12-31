@@ -42,7 +42,7 @@ I designed and built the Agent, MCPs, and integrated it into a provided database
 
 ## Quality
 
-Testing was handled via simple testing framework for core questions to different models that were selected as well as validation of succesful RAG lookup and question answer. Additional engineers also employed this methodology to validate harness and model success for the subject matter, resulting in a high success rate for every 9 out of 10 questions returning correctly.
+I tested several models against a framework of core questions to validate RAG lookup and answer correctness. Other engineers used the same method to validate the harness and models. About 9 out of 10 questions were answered correctly.
 
 ## Outcome
 

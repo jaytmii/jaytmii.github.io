@@ -3,7 +3,7 @@ layout: ../../layouts/Project.astro
 title: my_health
 summary: An automated pipeline that pulled Fitbit data every night into a PostgreSQL database on my home server.
 type: Personal (Archived)
-github: https://github.com/jaytmii/my-health-app
+github: https://github.com/jaytmii/my_health_app
 order: 8
 ---
 
@@ -27,7 +27,7 @@ flowchart TD
 
 ## Data model
 
-I designed a star schema: 13 fact tables that all link to one shared date table, so any two measurements can be compared by day.
+I designed a constellation schema: 13 fact tables that all share one date table, so any two measurements can be compared by day, week, month or year. The pipeline loads 12 of them; the water table was created but not used.
 
 ```mermaid
 flowchart LR
@@ -73,6 +73,18 @@ Each table's primary key matches how often its data is recorded:
 <summary>Show the full table definitions (SQL)</summary>
 
 ```sql
+CREATE TABLE DIM_DATE (
+    DATE DATE PRIMARY KEY,
+    DAY_OF_WEEK SMALLINT,
+    DAY_NAME VARCHAR(10),
+    WEEK_OF_YEAR SMALLINT,
+    MONTH SMALLINT,
+    MONTH_NAME VARCHAR(10),
+    QUARTER SMALLINT,
+    YEAR SMALLINT,
+    IS_WEEKEND BOOLEAN
+);
+
 CREATE TABLE FACT_ACTIVE_ZONES (
     DATE DATE PRIMARY KEY,
     ACTIVE_ZONE_MINUTES INT,
