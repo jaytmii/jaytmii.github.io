@@ -61,6 +61,10 @@ Each agent uses one of three models:
 
 *The router sends a restaurant question to the food agent.*
 
+[![home_ai recommending new bathroom sinks](/images/home_ai_web_search.png)](/images/home_ai_restaurant_prompt.png)
+
+*Asking for tips on what should go in my master bathroom.*
+
 ## Data model
 
 I designed a three-table PostgreSQL schema to give the assistant memory between requests:
