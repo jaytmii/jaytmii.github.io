@@ -3,6 +3,7 @@ layout: ../../layouts/Project.astro
 title: home_ai
 summary: A private AI assistant that runs on my own server, with specialist agents, web search and built-in answer checking.
 type: Personal (Alpha)
+github: https://github.com/jaytmii/home_ai
 order: 7
 ---
 

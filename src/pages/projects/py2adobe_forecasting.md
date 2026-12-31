@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Project.astro
 title: py2adobe_forecasting
-summary: A python package specifically used to forecast multiple adobe tools consumption of contract credits as well as expected row consumption
+summary: A python package specifically used to forecast multiple adobe tool's usage
 type: Professional
 order: 3
 ---
@@ -16,7 +16,7 @@ I connected Adobe API endpoints into a tested data pipeline that feeds a set of 
 
 ## My role
 
-Creator and sole developer. I was asked to forecast Adobe contract usage and identify likely peak days from historical data, and I designed, built and validated the package myself.
+Creator and sole developer. I was asked to forecast Adobe usage and identify likely peak days from historical data, and I designed, built and validated the package myself.
 
 ## Quality
 
