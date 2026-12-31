@@ -29,7 +29,7 @@ const headline = 'Building tooling at the confluence of Data Engineering, Analyt
       <text x="280" y="40">AI</text>
     </g>
   </svg>
- <section class="services">
+  <section class="services">
     <h2>What I can help with</h2>
     <div class="columns">
       <div>
@@ -47,11 +47,22 @@ const headline = 'Building tooling at the confluence of Data Engineering, Analyt
 <style>
   /* Lines up with the left edge of the page, like the stream labels. */
   .headline { width: min(100vw - 3rem, 66rem); margin: 2rem 0 3.5rem calc(50% - 50vw + 1.75rem); font-size: clamp(2.1rem, 5.4vw, 4.25rem); overflow-wrap: normal; }
+  .services { width: min(100vw - 3rem, 66rem); margin: 4rem 0 0 calc(50% - 50vw + 1.75rem); }
+  .services h2 { margin-top: 0; font-size: 1.9rem; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
+  .columns h3 { font-size: 1.25rem; }
   .streams { display: block; width: 100vw; margin-left: calc(50% - 50vw); }
   .narrow { display: none; }
   @media (max-width: 40rem) {
-    .headline { margin-left: 0; }
+    .headline, .services { margin-left: 0; }
+    .columns { grid-template-columns: 1fr; }
     .wide { display: none; }
     .narrow { display: block; width: 100%; max-width: 24rem; margin: 0 auto; }
+  }
+</style>
+<style is:global>
+  /* Home page only: line the contact section up with the headline. */
+  @media (min-width: 40.01rem) {
+    footer#contact { max-width: none; padding-left: 1.75rem; padding-right: 1.75rem; }
   }
 </style>
