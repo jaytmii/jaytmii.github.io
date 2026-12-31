@@ -8,11 +8,11 @@ order: 1
 
 ## Problem
 
-Work across Adobe Analytics, Customer Journey Analytics and Experience Platform was mostly manual.
+Work across Adobe Analytics, Customer Journey Analytics and Experience Platform was mostly manual, and each platform had its own API to learn.
 
 ## Approach
 
-I started py2adobe as a side project to put all three platforms behind one Python wrapper. After it was adopted at work, I expanded it into a set of base functions, so each new package can focus on its own use case.
+I started py2adobe as a side project to put all three platforms behind one Python SDK. After it was adopted at work, I expanded it into a set of shared base functions, so each new package can focus on its own use case.
 
 ## What it Covers
 

@@ -24,4 +24,4 @@ Unit and end-to-end tests cover the package. It maintains current variable metad
 
 ## Outcome
 
-The SDK automated the creation of several hundred legacy variable descriptions and made later AI integrations possible. It's still in use, but is now on the path to deprecation.
+The SDK automated the creation of several hundred legacy variable descriptions and made later AI integrations possible.

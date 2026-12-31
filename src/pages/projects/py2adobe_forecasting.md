@@ -48,4 +48,4 @@ Where a simple model performed as well as a complex one (or better), I used the 
 
 ## Outcome
 
-This package is still used to provide peak day estimates as well as expected contract numbers on demand.
+This package is still used to provide peak day and usage estimates on demand.
